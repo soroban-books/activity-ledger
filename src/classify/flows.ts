@@ -21,6 +21,9 @@ const asBigInt = (v: unknown): bigint | null => {
   return null;
 };
 
+/** A G or C strkey (what scValToNative makes of an ScAddress), never an asset string. */
+const isAddress = (v: unknown): boolean => typeof v === 'string' && /^[GC][A-Z2-7]{55}$/.test(v);
+
 /** CAP-67 allows the data to be a bare i128 or a map { amount, to_muxed_id }. */
 function readAmount(data: unknown): { amount: bigint; muxedId?: string } | null {
   const direct = asBigInt(data);
@@ -52,8 +55,14 @@ export function extractFlows(tx: RawTx, reg: AssetRegistry): Flow[] {
       to = str(t[2]);
       assetTopic = t[3];
     } else if (name === 'mint') {
-      to = str(t[1]);
-      assetTopic = t[2];
+      if (t.length === 3 && isAddress(t[2])) {
+        // Legacy SEP-41 shape ["mint", admin, to] (custom tokens such as Aquarius LP shares).
+        // The SAC/CAP-67 shape ["mint", to, asset] has an asset string ("native", "CODE:ISSUER") there.
+        to = str(t[2]);
+      } else {
+        to = str(t[1]);
+        assetTopic = t[2];
+      }
     } else if (name === 'burn' || name === 'clawback') {
       from = str(t[1]);
       assetTopic = t[2];

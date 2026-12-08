@@ -1,0 +1,704 @@
+[
+  {
+    "ledger": 65779303,
+    "closedAt": "2026-12-02T03:37:08Z",
+    "hash": "7295a143f7093bcd74f9c51ea4db324e4b1f3a51e8db0248e15301660e7a2d56",
+    "applicationOrder": 249,
+    "sourceAccount": "GACBDYR3MNVUYY7NXP47ZL6JAWZNFXXXHTHLKWENADUMAWRO762L32WW",
+    "feeAccount": "GACBDYR3MNVUYY7NXP47ZL6JAWZNFXXXHTHLKWENADUMAWRO762L32WW",
+    "successful": true,
+    "feeCharged": {
+      "$big": "37797"
+    },
+    "opTypes": [
+      "invokeHostFunction"
+    ],
+    "invokedContracts": [
+      "CBQDHNBFBZYE4MKPWBSJOPIYLW4SFSXAXUTSXJN76GNKYVYPCKWC6QUK"
+    ],
+    "invokedFunctions": [
+      "deposit"
+    ],
+    "events": [
+      {
+        "ledger": 65779303,
+        "txHash": "7295a143f7093bcd74f9c51ea4db324e4b1f3a51e8db0248e15301660e7a2d56",
+        "opIndex": 0,
+        "eventIndex": 0,
+        "contractId": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+        "type": "contract",
+        "topics": [
+          "transfer",
+          "GACBDYR3MNVUYY7NXP47ZL6JAWZNFXXXHTHLKWENADUMAWRO762L32WW",
+          "CCY2PXGMKNQHO7WNYXEWX76L2C5BH3JUW3RCATGUYKY7QQTRILBZIFWV",
+          "native"
+        ],
+        "data": {
+          "$big": "5000000"
+        }
+      },
+      {
+        "ledger": 65779303,
+        "txHash": "7295a143f7093bcd74f9c51ea4db324e4b1f3a51e8db0248e15301660e7a2d56",
+        "opIndex": 0,
+        "eventIndex": 1,
+        "contractId": "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK",
+        "type": "contract",
+        "topics": [
+          "transfer",
+          "GACBDYR3MNVUYY7NXP47ZL6JAWZNFXXXHTHLKWENADUMAWRO762L32WW",
+          "CCY2PXGMKNQHO7WNYXEWX76L2C5BH3JUW3RCATGUYKY7QQTRILBZIFWV",
+          "AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA"
+        ],
+        "data": {
+          "$big": "3043571425"
+        }
+      },
+      {
+        "ledger": 65779303,
+        "txHash": "7295a143f7093bcd74f9c51ea4db324e4b1f3a51e8db0248e15301660e7a2d56",
+        "opIndex": 0,
+        "eventIndex": 2,
+        "contractId": "CBOHAVUYKQD4C7FIVXEDJCVLUZYUO6RN3VIKEDOTIJGDDV3QN33Y4T4D",
+        "type": "contract",
+        "topics": [
+          "mint",
+          "CCY2PXGMKNQHO7WNYXEWX76L2C5BH3JUW3RCATGUYKY7QQTRILBZIFWV",
+          "GACBDYR3MNVUYY7NXP47ZL6JAWZNFXXXHTHLKWENADUMAWRO762L32WW"
+        ],
+        "data": {
+          "$big": "116865574"
+        }
+      },
+      {
+        "ledger": 65779303,
+        "txHash": "7295a143f7093bcd74f9c51ea4db324e4b1f3a51e8db0248e15301660e7a2d56",
+        "opIndex": 0,
+        "eventIndex": 3,
+        "contractId": "CCY2PXGMKNQHO7WNYXEWX76L2C5BH3JUW3RCATGUYKY7QQTRILBZIFWV",
+        "type": "contract",
+        "topics": [
+          "deposit_liquidity",
+          "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+          "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK"
+        ],
+        "data": [
+          {
+            "$big": "116865574"
+          },
+          {
+            "$big": "5000000"
+          },
+          {
+            "$big": "3043571425"
+          }
+        ]
+      },
+      {
+        "ledger": 65779303,
+        "txHash": "7295a143f7093bcd74f9c51ea4db324e4b1f3a51e8db0248e15301660e7a2d56",
+        "opIndex": 0,
+        "eventIndex": 4,
+        "contractId": "CCY2PXGMKNQHO7WNYXEWX76L2C5BH3JUW3RCATGUYKY7QQTRILBZIFWV",
+        "type": "contract",
+        "topics": [
+          "update_reserves"
+        ],
+        "data": [
+          {
+            "$big": "38850418758789"
+          },
+          {
+            "$big": "23648804878447938"
+          }
+        ]
+      },
+      {
+        "ledger": 65779303,
+        "txHash": "7295a143f7093bcd74f9c51ea4db324e4b1f3a51e8db0248e15301660e7a2d56",
+        "opIndex": 0,
+        "eventIndex": 5,
+        "contractId": "CBQDHNBFBZYE4MKPWBSJOPIYLW4SFSXAXUTSXJN76GNKYVYPCKWC6QUK",
+        "type": "contract",
+        "topics": [
+          "deposit",
+          [
+            "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+            "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK"
+          ],
+          "GACBDYR3MNVUYY7NXP47ZL6JAWZNFXXXHTHLKWENADUMAWRO762L32WW"
+        ],
+        "data": [
+          "CCY2PXGMKNQHO7WNYXEWX76L2C5BH3JUW3RCATGUYKY7QQTRILBZIFWV",
+          [
+            {
+              "$big": "5000000"
+            },
+            {
+              "$big": "3043571425"
+            }
+          ],
+          {
+            "$big": "116865574"
+          }
+        ]
+      },
+      {
+        "ledger": 65779303,
+        "txHash": "7295a143f7093bcd74f9c51ea4db324e4b1f3a51e8db0248e15301660e7a2d56",
+        "opIndex": null,
+        "eventIndex": 6,
+        "contractId": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+        "type": "contract",
+        "topics": [
+          "fee",
+          "GACBDYR3MNVUYY7NXP47ZL6JAWZNFXXXHTHLKWENADUMAWRO762L32WW"
+        ],
+        "data": {
+          "$big": "64651"
+        }
+      },
+      {
+        "ledger": 65779303,
+        "txHash": "7295a143f7093bcd74f9c51ea4db324e4b1f3a51e8db0248e15301660e7a2d56",
+        "opIndex": null,
+        "eventIndex": 7,
+        "contractId": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+        "type": "contract",
+        "topics": [
+          "fee",
+          "GACBDYR3MNVUYY7NXP47ZL6JAWZNFXXXHTHLKWENADUMAWRO762L32WW"
+        ],
+        "data": {
+          "$big": "-26854"
+        }
+      }
+    ]
+  },
+  {
+    "ledger": 65779305,
+    "closedAt": "2026-12-02T03:37:18Z",
+    "hash": "076ab39f5257eb909de2d623a3b6a62211fffbede12d4be59466a330af745efd",
+    "applicationOrder": 254,
+    "sourceAccount": "GACBDYR3MNVUYY7NXP47ZL6JAWZNFXXXHTHLKWENADUMAWRO762L32WW",
+    "feeAccount": "GACBDYR3MNVUYY7NXP47ZL6JAWZNFXXXHTHLKWENADUMAWRO762L32WW",
+    "successful": true,
+    "feeCharged": {
+      "$big": "37382"
+    },
+    "opTypes": [
+      "invokeHostFunction"
+    ],
+    "invokedContracts": [
+      "CBQDHNBFBZYE4MKPWBSJOPIYLW4SFSXAXUTSXJN76GNKYVYPCKWC6QUK"
+    ],
+    "invokedFunctions": [
+      "withdraw"
+    ],
+    "events": [
+      {
+        "ledger": 65779305,
+        "txHash": "076ab39f5257eb909de2d623a3b6a62211fffbede12d4be59466a330af745efd",
+        "opIndex": 0,
+        "eventIndex": 0,
+        "contractId": "CBOHAVUYKQD4C7FIVXEDJCVLUZYUO6RN3VIKEDOTIJGDDV3QN33Y4T4D",
+        "type": "contract",
+        "topics": [
+          "burn",
+          "GACBDYR3MNVUYY7NXP47ZL6JAWZNFXXXHTHLKWENADUMAWRO762L32WW"
+        ],
+        "data": {
+          "$big": "116865574"
+        }
+      },
+      {
+        "ledger": 65779305,
+        "txHash": "076ab39f5257eb909de2d623a3b6a62211fffbede12d4be59466a330af745efd",
+        "opIndex": 0,
+        "eventIndex": 1,
+        "contractId": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+        "type": "contract",
+        "topics": [
+          "transfer",
+          "CCY2PXGMKNQHO7WNYXEWX76L2C5BH3JUW3RCATGUYKY7QQTRILBZIFWV",
+          "GACBDYR3MNVUYY7NXP47ZL6JAWZNFXXXHTHLKWENADUMAWRO762L32WW",
+          "native"
+        ],
+        "data": {
+          "$big": "4999999"
+        }
+      },
+      {
+        "ledger": 65779305,
+        "txHash": "076ab39f5257eb909de2d623a3b6a62211fffbede12d4be59466a330af745efd",
+        "opIndex": 0,
+        "eventIndex": 2,
+        "contractId": "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK",
+        "type": "contract",
+        "topics": [
+          "transfer",
+          "CCY2PXGMKNQHO7WNYXEWX76L2C5BH3JUW3RCATGUYKY7QQTRILBZIFWV",
+          "GACBDYR3MNVUYY7NXP47ZL6JAWZNFXXXHTHLKWENADUMAWRO762L32WW",
+          "AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA"
+        ],
+        "data": {
+          "$big": "3043571409"
+        }
+      },
+      {
+        "ledger": 65779305,
+        "txHash": "076ab39f5257eb909de2d623a3b6a62211fffbede12d4be59466a330af745efd",
+        "opIndex": 0,
+        "eventIndex": 3,
+        "contractId": "CCY2PXGMKNQHO7WNYXEWX76L2C5BH3JUW3RCATGUYKY7QQTRILBZIFWV",
+        "type": "contract",
+        "topics": [
+          "withdraw_liquidity",
+          "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+          "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK"
+        ],
+        "data": [
+          {
+            "$big": "116865574"
+          },
+          {
+            "$big": "4999999"
+          },
+          {
+            "$big": "3043571409"
+          }
+        ]
+      },
+      {
+        "ledger": 65779305,
+        "txHash": "076ab39f5257eb909de2d623a3b6a62211fffbede12d4be59466a330af745efd",
+        "opIndex": 0,
+        "eventIndex": 4,
+        "contractId": "CCY2PXGMKNQHO7WNYXEWX76L2C5BH3JUW3RCATGUYKY7QQTRILBZIFWV",
+        "type": "contract",
+        "topics": [
+          "update_reserves"
+        ],
+        "data": [
+          {
+            "$big": "38850413758790"
+          },
+          {
+            "$big": "23648801834876529"
+          }
+        ]
+      },
+      {
+        "ledger": 65779305,
+        "txHash": "076ab39f5257eb909de2d623a3b6a62211fffbede12d4be59466a330af745efd",
+        "opIndex": 0,
+        "eventIndex": 5,
+        "contractId": "CBQDHNBFBZYE4MKPWBSJOPIYLW4SFSXAXUTSXJN76GNKYVYPCKWC6QUK",
+        "type": "contract",
+        "topics": [
+          "withdraw",
+          [
+            "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+            "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK"
+          ],
+          "GACBDYR3MNVUYY7NXP47ZL6JAWZNFXXXHTHLKWENADUMAWRO762L32WW"
+        ],
+        "data": [
+          "CCY2PXGMKNQHO7WNYXEWX76L2C5BH3JUW3RCATGUYKY7QQTRILBZIFWV",
+          {
+            "$big": "116865574"
+          },
+          [
+            {
+              "$big": "4999999"
+            },
+            {
+              "$big": "3043571409"
+            }
+          ]
+        ]
+      },
+      {
+        "ledger": 65779305,
+        "txHash": "076ab39f5257eb909de2d623a3b6a62211fffbede12d4be59466a330af745efd",
+        "opIndex": null,
+        "eventIndex": 6,
+        "contractId": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+        "type": "contract",
+        "topics": [
+          "fee",
+          "GACBDYR3MNVUYY7NXP47ZL6JAWZNFXXXHTHLKWENADUMAWRO762L32WW"
+        ],
+        "data": {
+          "$big": "63943"
+        }
+      },
+      {
+        "ledger": 65779305,
+        "txHash": "076ab39f5257eb909de2d623a3b6a62211fffbede12d4be59466a330af745efd",
+        "opIndex": null,
+        "eventIndex": 7,
+        "contractId": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+        "type": "contract",
+        "topics": [
+          "fee",
+          "GACBDYR3MNVUYY7NXP47ZL6JAWZNFXXXHTHLKWENADUMAWRO762L32WW"
+        ],
+        "data": {
+          "$big": "-26561"
+        }
+      }
+    ]
+  },
+  {
+    "ledger": 65779317,
+    "closedAt": "2026-12-02T03:38:18Z",
+    "hash": "2d3404750283256e1c6942c08aea2158df3cad2bc1208fea7ebda37743e88ddd",
+    "applicationOrder": 146,
+    "sourceAccount": "GACBDYR3MNVUYY7NXP47ZL6JAWZNFXXXHTHLKWENADUMAWRO762L32WW",
+    "feeAccount": "GACBDYR3MNVUYY7NXP47ZL6JAWZNFXXXHTHLKWENADUMAWRO762L32WW",
+    "successful": true,
+    "feeCharged": {
+      "$big": "37796"
+    },
+    "opTypes": [
+      "invokeHostFunction"
+    ],
+    "invokedContracts": [
+      "CBQDHNBFBZYE4MKPWBSJOPIYLW4SFSXAXUTSXJN76GNKYVYPCKWC6QUK"
+    ],
+    "invokedFunctions": [
+      "deposit"
+    ],
+    "events": [
+      {
+        "ledger": 65779317,
+        "txHash": "2d3404750283256e1c6942c08aea2158df3cad2bc1208fea7ebda37743e88ddd",
+        "opIndex": 0,
+        "eventIndex": 0,
+        "contractId": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+        "type": "contract",
+        "topics": [
+          "transfer",
+          "GACBDYR3MNVUYY7NXP47ZL6JAWZNFXXXHTHLKWENADUMAWRO762L32WW",
+          "CCY2PXGMKNQHO7WNYXEWX76L2C5BH3JUW3RCATGUYKY7QQTRILBZIFWV",
+          "native"
+        ],
+        "data": {
+          "$big": "5000000"
+        }
+      },
+      {
+        "ledger": 65779317,
+        "txHash": "2d3404750283256e1c6942c08aea2158df3cad2bc1208fea7ebda37743e88ddd",
+        "opIndex": 0,
+        "eventIndex": 1,
+        "contractId": "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK",
+        "type": "contract",
+        "topics": [
+          "transfer",
+          "GACBDYR3MNVUYY7NXP47ZL6JAWZNFXXXHTHLKWENADUMAWRO762L32WW",
+          "CCY2PXGMKNQHO7WNYXEWX76L2C5BH3JUW3RCATGUYKY7QQTRILBZIFWV",
+          "AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA"
+        ],
+        "data": {
+          "$big": "3043571112"
+        }
+      },
+      {
+        "ledger": 65779317,
+        "txHash": "2d3404750283256e1c6942c08aea2158df3cad2bc1208fea7ebda37743e88ddd",
+        "opIndex": 0,
+        "eventIndex": 2,
+        "contractId": "CBOHAVUYKQD4C7FIVXEDJCVLUZYUO6RN3VIKEDOTIJGDDV3QN33Y4T4D",
+        "type": "contract",
+        "topics": [
+          "mint",
+          "CCY2PXGMKNQHO7WNYXEWX76L2C5BH3JUW3RCATGUYKY7QQTRILBZIFWV",
+          "GACBDYR3MNVUYY7NXP47ZL6JAWZNFXXXHTHLKWENADUMAWRO762L32WW"
+        ],
+        "data": {
+          "$big": "116865568"
+        }
+      },
+      {
+        "ledger": 65779317,
+        "txHash": "2d3404750283256e1c6942c08aea2158df3cad2bc1208fea7ebda37743e88ddd",
+        "opIndex": 0,
+        "eventIndex": 3,
+        "contractId": "CCY2PXGMKNQHO7WNYXEWX76L2C5BH3JUW3RCATGUYKY7QQTRILBZIFWV",
+        "type": "contract",
+        "topics": [
+          "deposit_liquidity",
+          "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+          "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK"
+        ],
+        "data": [
+          {
+            "$big": "116865568"
+          },
+          {
+            "$big": "5000000"
+          },
+          {
+            "$big": "3043571112"
+          }
+        ]
+      },
+      {
+        "ledger": 65779317,
+        "txHash": "2d3404750283256e1c6942c08aea2158df3cad2bc1208fea7ebda37743e88ddd",
+        "opIndex": 0,
+        "eventIndex": 4,
+        "contractId": "CCY2PXGMKNQHO7WNYXEWX76L2C5BH3JUW3RCATGUYKY7QQTRILBZIFWV",
+        "type": "contract",
+        "topics": [
+          "update_reserves"
+        ],
+        "data": [
+          {
+            "$big": "38850420755790"
+          },
+          {
+            "$big": "23648803664671419"
+          }
+        ]
+      },
+      {
+        "ledger": 65779317,
+        "txHash": "2d3404750283256e1c6942c08aea2158df3cad2bc1208fea7ebda37743e88ddd",
+        "opIndex": 0,
+        "eventIndex": 5,
+        "contractId": "CBQDHNBFBZYE4MKPWBSJOPIYLW4SFSXAXUTSXJN76GNKYVYPCKWC6QUK",
+        "type": "contract",
+        "topics": [
+          "deposit",
+          [
+            "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+            "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK"
+          ],
+          "GACBDYR3MNVUYY7NXP47ZL6JAWZNFXXXHTHLKWENADUMAWRO762L32WW"
+        ],
+        "data": [
+          "CCY2PXGMKNQHO7WNYXEWX76L2C5BH3JUW3RCATGUYKY7QQTRILBZIFWV",
+          [
+            {
+              "$big": "5000000"
+            },
+            {
+              "$big": "3043571112"
+            }
+          ],
+          {
+            "$big": "116865568"
+          }
+        ]
+      },
+      {
+        "ledger": 65779317,
+        "txHash": "2d3404750283256e1c6942c08aea2158df3cad2bc1208fea7ebda37743e88ddd",
+        "opIndex": null,
+        "eventIndex": 6,
+        "contractId": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+        "type": "contract",
+        "topics": [
+          "fee",
+          "GACBDYR3MNVUYY7NXP47ZL6JAWZNFXXXHTHLKWENADUMAWRO762L32WW"
+        ],
+        "data": {
+          "$big": "64650"
+        }
+      },
+      {
+        "ledger": 65779317,
+        "txHash": "2d3404750283256e1c6942c08aea2158df3cad2bc1208fea7ebda37743e88ddd",
+        "opIndex": null,
+        "eventIndex": 7,
+        "contractId": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+        "type": "contract",
+        "topics": [
+          "fee",
+          "GACBDYR3MNVUYY7NXP47ZL6JAWZNFXXXHTHLKWENADUMAWRO762L32WW"
+        ],
+        "data": {
+          "$big": "-26854"
+        }
+      }
+    ]
+  },
+  {
+    "ledger": 65779319,
+    "closedAt": "2026-12-02T03:38:28Z",
+    "hash": "65665b2b1380e8cad32b2b18479b9aa0e443d60527fc8e2f865f483d316b5330",
+    "applicationOrder": 163,
+    "sourceAccount": "GACBDYR3MNVUYY7NXP47ZL6JAWZNFXXXHTHLKWENADUMAWRO762L32WW",
+    "feeAccount": "GACBDYR3MNVUYY7NXP47ZL6JAWZNFXXXHTHLKWENADUMAWRO762L32WW",
+    "successful": true,
+    "feeCharged": {
+      "$big": "37382"
+    },
+    "opTypes": [
+      "invokeHostFunction"
+    ],
+    "invokedContracts": [
+      "CBQDHNBFBZYE4MKPWBSJOPIYLW4SFSXAXUTSXJN76GNKYVYPCKWC6QUK"
+    ],
+    "invokedFunctions": [
+      "withdraw"
+    ],
+    "events": [
+      {
+        "ledger": 65779319,
+        "txHash": "65665b2b1380e8cad32b2b18479b9aa0e443d60527fc8e2f865f483d316b5330",
+        "opIndex": 0,
+        "eventIndex": 0,
+        "contractId": "CBOHAVUYKQD4C7FIVXEDJCVLUZYUO6RN3VIKEDOTIJGDDV3QN33Y4T4D",
+        "type": "contract",
+        "topics": [
+          "burn",
+          "GACBDYR3MNVUYY7NXP47ZL6JAWZNFXXXHTHLKWENADUMAWRO762L32WW"
+        ],
+        "data": {
+          "$big": "116865568"
+        }
+      },
+      {
+        "ledger": 65779319,
+        "txHash": "65665b2b1380e8cad32b2b18479b9aa0e443d60527fc8e2f865f483d316b5330",
+        "opIndex": 0,
+        "eventIndex": 1,
+        "contractId": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+        "type": "contract",
+        "topics": [
+          "transfer",
+          "CCY2PXGMKNQHO7WNYXEWX76L2C5BH3JUW3RCATGUYKY7QQTRILBZIFWV",
+          "GACBDYR3MNVUYY7NXP47ZL6JAWZNFXXXHTHLKWENADUMAWRO762L32WW",
+          "native"
+        ],
+        "data": {
+          "$big": "4999999"
+        }
+      },
+      {
+        "ledger": 65779319,
+        "txHash": "65665b2b1380e8cad32b2b18479b9aa0e443d60527fc8e2f865f483d316b5330",
+        "opIndex": 0,
+        "eventIndex": 2,
+        "contractId": "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK",
+        "type": "contract",
+        "topics": [
+          "transfer",
+          "CCY2PXGMKNQHO7WNYXEWX76L2C5BH3JUW3RCATGUYKY7QQTRILBZIFWV",
+          "GACBDYR3MNVUYY7NXP47ZL6JAWZNFXXXHTHLKWENADUMAWRO762L32WW",
+          "AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA"
+        ],
+        "data": {
+          "$big": "3043571096"
+        }
+      },
+      {
+        "ledger": 65779319,
+        "txHash": "65665b2b1380e8cad32b2b18479b9aa0e443d60527fc8e2f865f483d316b5330",
+        "opIndex": 0,
+        "eventIndex": 3,
+        "contractId": "CCY2PXGMKNQHO7WNYXEWX76L2C5BH3JUW3RCATGUYKY7QQTRILBZIFWV",
+        "type": "contract",
+        "topics": [
+          "withdraw_liquidity",
+          "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+          "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK"
+        ],
+        "data": [
+          {
+            "$big": "116865568"
+          },
+          {
+            "$big": "4999999"
+          },
+          {
+            "$big": "3043571096"
+          }
+        ]
+      },
+      {
+        "ledger": 65779319,
+        "txHash": "65665b2b1380e8cad32b2b18479b9aa0e443d60527fc8e2f865f483d316b5330",
+        "opIndex": 0,
+        "eventIndex": 4,
+        "contractId": "CCY2PXGMKNQHO7WNYXEWX76L2C5BH3JUW3RCATGUYKY7QQTRILBZIFWV",
+        "type": "contract",
+        "topics": [
+          "update_reserves"
+        ],
+        "data": [
+          {
+            "$big": "38850415755791"
+          },
+          {
+            "$big": "23648800621100323"
+          }
+        ]
+      },
+      {
+        "ledger": 65779319,
+        "txHash": "65665b2b1380e8cad32b2b18479b9aa0e443d60527fc8e2f865f483d316b5330",
+        "opIndex": 0,
+        "eventIndex": 5,
+        "contractId": "CBQDHNBFBZYE4MKPWBSJOPIYLW4SFSXAXUTSXJN76GNKYVYPCKWC6QUK",
+        "type": "contract",
+        "topics": [
+          "withdraw",
+          [
+            "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+            "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK"
+          ],
+          "GACBDYR3MNVUYY7NXP47ZL6JAWZNFXXXHTHLKWENADUMAWRO762L32WW"
+        ],
+        "data": [
+          "CCY2PXGMKNQHO7WNYXEWX76L2C5BH3JUW3RCATGUYKY7QQTRILBZIFWV",
+          {
+            "$big": "116865568"
+          },
+          [
+            {
+              "$big": "4999999"
+            },
+            {
+              "$big": "3043571096"
+            }
+          ]
+        ]
+      },
+      {
+        "ledger": 65779319,
+        "txHash": "65665b2b1380e8cad32b2b18479b9aa0e443d60527fc8e2f865f483d316b5330",
+        "opIndex": null,
+        "eventIndex": 6,
+        "contractId": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+        "type": "contract",
+        "topics": [
+          "fee",
+          "GACBDYR3MNVUYY7NXP47ZL6JAWZNFXXXHTHLKWENADUMAWRO762L32WW"
+        ],
+        "data": {
+          "$big": "63943"
+        }
+      },
+      {
+        "ledger": 65779319,
+        "txHash": "65665b2b1380e8cad32b2b18479b9aa0e443d60527fc8e2f865f483d316b5330",
+        "opIndex": null,
+        "eventIndex": 7,
+        "contractId": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+        "type": "contract",
+        "topics": [
+          "fee",
+          "GACBDYR3MNVUYY7NXP47ZL6JAWZNFXXXHTHLKWENADUMAWRO762L32WW"
+        ],
+        "data": {
+          "$big": "-26561"
+        }
+      }
+    ]
+  }
+]

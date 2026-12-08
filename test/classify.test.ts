@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadFixture, classifyAll, USDC, BLND } from './helpers.ts';
+import { AssetRegistry } from '../src/assets.ts';
+import { extractFlows } from '../src/classify/flows.ts';
 
 const BLEND_USER = 'GBJMQBKQL6FQ6BFZ52YJGY6SEMEER3DSTICPIYBZR3P4T2FUDYZEHUN7';
 const SWAPPER = 'GCOGUAYJVAJN7XJ4PSJ5J6JSB3GW2OHXLUOGHTKQAMXW34A337YJOPIT';
@@ -77,4 +79,17 @@ test('zero-amount transfers are ignored (no empty events)', () => {
   first.data = { amount: 0n };
   const ev = classifyAll(txs, RECIPIENT);
   assert.equal(ev.length, 0);
+});
+
+const AQUARIUS_LP_USER = 'GACBDYR3MNVUYY7NXP47ZL6JAWZNFXXXHTHLKWENADUMAWRO762L32WW';
+const AQUARIUS_LP_SHARE = 'CBOHAVUYKQD4C7FIVXEDJCVLUZYUO6RN3VIKEDOTIJGDDV3QN33Y4T4D';
+
+test('flows: legacy SEP-41 mint ["mint", admin, to] credits the recipient, not the admin', () => {
+  const tx = loadFixture('aquarius-lp')[0]!;
+  const reg = new AssetRegistry();
+  reg.learn(tx.events);
+  const mint = extractFlows(tx, reg).find((f) => f.kind === 'mint')!;
+  assert.equal(mint.to, AQUARIUS_LP_USER);
+  assert.equal(mint.asset, AQUARIUS_LP_SHARE);
+  assert.equal(mint.amount, 116_865_574n);
 });
