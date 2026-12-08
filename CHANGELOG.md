@@ -4,7 +4,13 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 
 ## [Unreleased]
 
-Nothing yet.
+### Added
+- Aquarius AMM decoder, keyed on the router: swaps (single, split, chained and arbitrage cycles) become one exact trade per transaction, reconciled per asset against the router's transfers; liquidity add and remove book the real LP share token; reward claims are income. Verified on real mainnet transactions (`fixtures/aquarius-*.json`); details and gaps in `docs/DECODERS.md`.
+- `scripts/aquarius-probe.ts` to sample the router's (or a pool's) recent events.
+
+### Fixed
+- Tokens that mint with the legacy SEP-41 shape `["mint", admin, to]` (Aquarius LP shares, among others) were credited to the admin. A liquidity deposit was booked as plain outgoing transfers and the later withdrawal disposed shares with no lots (F-20).
+- `scripts/capture-fixture.ts` no longer hangs after writing the fixture.
 
 ## [0.1.0] - 2026-11-05
 

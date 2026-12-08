@@ -88,7 +88,7 @@ Entry point `classifyTx(tx, account, registry)` (`src/classify/index.ts`). Order
 
 1. **Learn assets.** `AssetRegistry.learn(events)` maps SAC contract id → classic asset from the 4th topic of CAP-67 events; seeded with XLM, USDC, BLND SACs (`src/assets.ts`).
 2. **Flows.** `extractFlows` turns `transfer|mint|burn|clawback` events into `Flow{kind, asset, from, to, amount, muxedId}`. Data may be a bare i128 or `{amount, to_muxed_id}` (F-5). Zero-amount flows are dropped. Failed transactions yield no flows.
-3. **Protocol decoders** (`decodeBlend`, `decodeSoroswap`) emit exact events and **claim** the flows they explain (`claimFlow`), so the same movement is never counted twice.
+3. **Protocol decoders** (`decodeBlend`, `decodeSoroswap`, `decodeAquarius`) emit exact events and **claim** the flows they explain (`claimFlow`), so the same movement is never counted twice.
 4. **Generic heuristic** (`classifyGeneric`) over unclaimed flows touching the account:
    - minted share in + ≥1 asset out → `lp_add` (≥2 out assets) or `vault_deposit` (1 out asset)
    - burned share out + ≥1 asset in → `lp_remove` (≥2 in) or `vault_withdraw` (1 in)
@@ -175,7 +175,7 @@ Public data only. No private keys are ever read or requested. Local SQLite; host
 
 ## 11. Testing strategy [built]
 
-- **Fixtures from mainnet** (`fixtures/*.json`, captured by `scripts/capture-fixture.ts`): a Blend supply/withdraw round trip, a Soroswap router swap, a 100-payment classic transaction. Tests assert exact amounts from real events.
+- **Fixtures from mainnet** (`fixtures/*.json`, captured by `scripts/capture-fixture.ts`): a Blend supply/withdraw round trip, a Soroswap router swap, Aquarius router swaps, liquidity round trips and a reward claim, a 100-payment classic transaction. Tests assert exact amounts from real events.
 - Unit tests: money rounding, lots (all three methods, shortfall), positions (proportional release, unknown basis), chronology, CSV escaping.
 - Property checks implemented as invariants: Blend principal conservation, journal debits = credits, no blank journal amounts, no events for bystanders.
 - `scripts/e2e-classify.ts` and the CLI run the full path against live mainnet.
@@ -183,4 +183,4 @@ Public data only. No private keys are ever read or requested. Local SQLite; host
 
 ## 12. Limitations (authoritative list)
 
-See PRD §11. In short: Horizon's history window; indirect-participation only narrowly tested (F-9: 5/5 listed); slow first sync; SDEX/peg-only pricing; Blend v2 + Soroswap router only; realised interest only; conventional accounting defaults; unverified Koinly labels; default 7 decimals for unknown SEP-41 tokens.
+See PRD §11. In short: Horizon's history window; indirect-participation only narrowly tested (F-9: 5/5 listed); slow first sync; SDEX/peg-only pricing; Blend v2, Soroswap router and Aquarius router only; realised interest only; conventional accounting defaults; unverified Koinly labels; default 7 decimals for unknown SEP-41 tokens.

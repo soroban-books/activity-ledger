@@ -85,7 +85,7 @@ export interface LedgerEvent {
   /** Position of the transaction inside its ledger (replay order). */
   txOrder: number;
   kind: EventKind;
-  protocol: string | null; // 'blend' | 'soroswap' | 'generic' | null
+  protocol: string | null; // 'blend' | 'soroswap' | 'aquarius' | 'generic' | null
   legs: Leg[];
   counterparty: string | null;
   note: string;

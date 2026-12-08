@@ -49,6 +49,7 @@ Development: `pnpm test` (offline, uses `fixtures/`), `pnpm typecheck`, `pnpm bu
 | Classic and SAC payments | Transfers, fees, multi-payment transactions |
 | **Blend v2** | Supply, withdraw, borrow, repay, flash loan, emissions claim, backstop deposit/withdraw/queue/claim, auctions and liquidations (valued from implied pool rates). Pools are verified through the Blend pool factory, not trusted by event shape. Details and what is verified on mainnet: [`docs/DECODERS.md`](docs/DECODERS.md) |
 | **Soroswap** | Router swaps (exact), plus a generic heuristic for swaps, liquidity and vault shares from transfers |
+| **Aquarius** | Router swaps (single, split, chained and arbitrage cycles, reconciled exactly against the router's transfers), liquidity add and remove with the real LP share token, reward claims. Calls made straight to a pool fall back to the generic heuristic. Details: [`docs/DECODERS.md`](docs/DECODERS.md) |
 | Interest | Realised lending, backstop and borrow interest derived from share ledgers (b-tokens, d-tokens), no state reads needed |
 | Pricing | Manual CSV, USDC peg, SDEX hourly aggregates. Unpriced legs are flagged, never guessed |
 | Lots | FIFO, LIFO, HIFO with holding periods |

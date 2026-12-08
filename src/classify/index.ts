@@ -4,6 +4,7 @@ import { extractFlows, netFee } from './flows.ts';
 import { baseEvent, type ClassifyCtx } from './ctx.ts';
 import { decodeBlend } from './blend.ts';
 import { decodeSoroswap } from './soroswap.ts';
+import { decodeAquarius } from './aquarius.ts';
 import { classifyGeneric } from './generic.ts';
 import { BlendDirectory } from '../blend/directory.ts';
 
@@ -27,7 +28,7 @@ export function classifyTx(tx: RawTx, account: string, reg: AssetRegistry, blend
   };
   const events: LedgerEvent[] = [];
   if (tx.successful) {
-    events.push(...decodeBlend(ctx), ...decodeSoroswap(ctx), ...classifyGeneric(ctx));
+    events.push(...decodeBlend(ctx), ...decodeSoroswap(ctx), ...decodeAquarius(ctx), ...classifyGeneric(ctx));
   }
   const fee = netFee(tx.events, account);
   if (fee > 0n) {

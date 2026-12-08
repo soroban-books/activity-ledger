@@ -49,6 +49,27 @@ Sources: `blend-capital/blend-contracts-v2` `pool/src/events.rs`, `backstop/src/
 ### Soroswap router swap (`src/classify/soroswap.ts`) — verified (F-12)
 `["SoroswapRouter","swap"]`, data `{amounts, path, to}`. Exact trade when `to === account`: input = `amounts[0]` of `path[0]`, output = last of each. When `to` is another contract (aggregators, vaults), it falls through to the generic path. Pair events (`["SoroswapPair","swap"|"deposit"|"withdraw"|"sync"]`) only set `protocol: 'soroswap'` on generic events because they omit token addresses and `to` is not always the user.
 
+### Aquarius AMM router (`src/classify/aquarius.ts`) — verified (F-19, F-20)
+Keyed on the router `CBQDHNBF…6QUK` (address from `AquariusDeFi/aquarius-sdk` `networks.ts`; the contract source is not public). The router is a singleton, so an event it emitted is Aquarius by construction and needs no RPC verification. Router events name the real user. Pool events do not: a pool's `trade` names the router as trader, and `deposit_liquidity`/`withdraw_liquidity` carry no user.
+
+| Event (router) | Topics | Data | LedgerEvent | Mainnet-verified |
+|---|---|---|---|---|
+| `swap` | `[name, [tokenA, tokenB], user]` | `[pool, token_in, token_out, in_amount, out_amount]` | one `trade` per transaction (all hops) | yes: single, split, chained, arbitrage cycle |
+| `deposit` | same | `[pool, [amountA, amountB], shares_minted]` | `lp_add`: tokens out, LP share token in | yes (2 deposits) |
+| `withdraw` | same | `[pool, shares_burnt, [amountA, amountB]]` (**shares first**) | `lp_remove`: share token out, tokens in | yes (2 withdrawals) |
+| `claim` | same | `[pool, reward_token, amount]` | `reward_claim` | yes (AQUA, paid by a distributor contract, not the pool) |
+| `config_rewards`, `add_pool`, upgrades, emergency mode | | | not decoded (admin) | n/a |
+
+**Rules that make the numbers right**
+- **Swaps go through the router's custody.** The user pays the total input to the router and receives the total output from it; pools only trade with the router. A transaction may chain hops, split one pair over several pools, or cycle back to the input asset. One rule covers all three: per asset, the net of the account's `swap` events must equal the net of its transfers with the router, **exactly**. Only then are the transfers claimed. Legs are gross, so an arbitrage cycle is a disposal and re-acquisition of the same asset, which realises its gain.
+- Deposit, withdraw and claim are booked only if every movement the event states is found among the account's CAP-67 movements (tokens, LP share mint or burn, reward transfer), all or nothing. A mismatch claims nothing and the generic path classifies the transfers.
+- The LP share token mints with the legacy SEP-41 shape `["mint", admin, to]` (F-20).
+
+**Not built / not verified**
+- Calls made straight to a pool (bypassing the router: direct `claim_reward`, direct trades, direct deposits) are left to the generic path. Deposits and withdrawals still come out as heuristic `lp_add`/`lp_remove`; a direct reward claim comes out as a `transfer_in`, not income. Decoding them needs pool verification (is this contract an Aquarius pool?), which the router events alone do not give.
+- Concentrated-liquidity pools (`add_pool` with type `concentrated`, first seen 2026-12) were not sampled for deposits or withdrawals. If they do not mint a share token, the all-or-nothing match falls through to the generic path.
+- Protocol fees are inside the swap amounts (the pool's `trade` event states them) and are not booked separately.
+
 ### Generic heuristic (`src/classify/generic.ts`)
 Documented in `SPEC.md` §5. `confidence: 'heuristic'`. Fixture test shows it reproduces the Soroswap swap exactly from transfers alone.
 
@@ -56,7 +77,7 @@ Documented in `SPEC.md` §5. `confidence: 'heuristic'`. Fixture test shows it re
 
 | Protocol | What is needed | Read first |
 |---|---|---|
-| **Aquarius** (AMM, pools, rewards) | Read the pool contract source (no public repo was located by the discovery pass; only `AquariusDeFi/dao-aquarius-soroban` surfaced) and a mainnet sample | `notes/soroban_ledger_prior_art.md` |
+| **Aquarius direct pool calls** | Pool verification (router storage or wasm hash), then `claim_reward` as income and direct `trade` | `src/classify/aquarius.ts` header, F-19 |
 | **Phoenix** (AMM) | Same | — |
 | **DeFindex / vault shares** | Share-token mint/burn plus underlying; likely covered by generic `vault_*` but needs exact share price for NAV-accrual income | — |
 | **FxDAO** (stablecoin vaults) | Collateral and debt events | — |
