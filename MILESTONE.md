@@ -4,7 +4,7 @@ Where the project stands and where it is going. Detailed estimates and acceptanc
 
 ## Where we are
 
-The engine, CLI and local web UI work and are tested against real mainnet transactions (57 offline tests). The project is early: it has not been through the correctness audit in M4, and demand is not validated (see G1). Check every number against the explorer before relying on it.
+The engine, CLI and local web UI work and are tested against real mainnet transactions (67 offline tests). The project is early: it has not been through the correctness audit in M4, and demand is not validated (see G1). Check every number against the explorer before relying on it.
 
 ## Done
 
@@ -25,7 +25,8 @@ The engine, CLI and local web UI work and are tested against real mainnet transa
 What does not work yet, so nobody has to find out the hard way.
 
 **Coverage**
-- Only Blend v2 and the Soroswap router are decoded. Aquarius, Phoenix, FxDAO and DeFindex are not.
+- Decoded: Blend v2, the Soroswap router and the Aquarius router. Phoenix, FxDAO and DeFindex are not.
+- Aquarius calls made straight to a pool (not through the router) use the generic heuristic, so a direct reward claim is a `transfer_in`, not income. Concentrated-liquidity pools were not sampled.
 - Blend v1 pools verify through their own factory but are decoded with v2 event shapes, which were not checked.
 - `bad_debt` write-offs and Blend bad-debt and interest auction fills are recorded as notices or unvalued, not booked.
 
@@ -56,7 +57,7 @@ Roughly in priority order. "Done when" is the acceptance bar.
 | Milestone | Scope | Done when |
 |---|---|---|
 | **G1** Demand gate | 10 interviews with Soroban DeFi users, treasuries, accountants and tax-vendor staff | At least 3 would pay, or at least 2 vendors would trial a feed; otherwise keep the engine as open-source infrastructure |
-| **M3** More decoders | Aquarius, Phoenix, DeFindex vaults, FxDAO | Each has a mainnet fixture, exact-amount tests, a conservation check and zero new `unclassified` on the fixture |
+| **M3** More decoders | Aquarius (router done 2026-12), Phoenix, DeFindex vaults, FxDAO | Each has a mainnet fixture, exact-amount tests, a conservation check and zero new `unclassified` on the fixture |
 | **M4** Correctness corpus | 20 or more real addresses, hand-audit 50 events, opening-balance import, a real Koinly import | At least 95% of events exact or heuristic; every `no_lots` or `unknown_basis` explained; Koinly labels confirmed |
 | **M5** Accrual and prices | Accrued Blend interest (current rate by RPC read, historical by implied rates), Reflector and AMM pool prices, monthly income report | Accrued interest equals `shares x (b_rate_end - b_rate_start)` within 1 unit at 5 sampled positions |
 | **M6** Service | HTTP API with keys, queue, Postgres, hosted sync, read-only web report | `GET /events` p95 under 500 ms for a stored account; sync idempotent and resumable |
