@@ -18,6 +18,7 @@ for (const hash of hashes) {
     feeCharged: BigInt(h.fee_charged), ...parseEnvelope(h.envelope_xdr), events: t.events,
   });
 }
+await lake.close(); // the decode worker pool keeps the process alive otherwise
 out.sort((a, b) => a.ledger - b.ledger || a.applicationOrder - b.applicationOrder);
 fs.mkdirSync('fixtures', { recursive: true });
 fs.writeFileSync(`fixtures/${name}.json`, stringifyFixture(out));
